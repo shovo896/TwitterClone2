@@ -6,4 +6,7 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../TwitterClone.Application/TwitterClone.Application.csproj" />
+  </ItemGroup>
 </Project>

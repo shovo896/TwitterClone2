@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Twitter Clone.csproj" />
+    <ProjectReference Include="../TwitterClone.Domain/TwitterClone.Domain.csproj" />
   </ItemGroup>
 
 </Project>

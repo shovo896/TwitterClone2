@@ -1,22 +1,21 @@
 # TwitterClone2
 
-The original TwitterClone2 solution stays at the repository root. The imported
-TwitrerClone coursework is a separate solution, so the two APIs and domain
-models can be built and run independently.
-
-| Project | Location | Requirements |
-| --- | --- | --- |
-| TwitterClone2 | `Twitter Clone.sln` | .NET 10 SDK |
-| TwitrerClone coursework | `coursework/TwitrerClone/TwitterClone.sln` | .NET 8 SDK and runtime |
-| Coursework React frontend | `coursework/TwitrerClone/frontend/` | Node.js version compatible with the locked Vite dependencies |
-
-Run the coursework tests from the repository root:
+Open `Twitter Clone.sln` with the .NET 10 SDK. It builds the original
+projects alongside the imported domain, utilities, demos, and tests.
+There is one API host:
 
 ```sh
-dotnet test coursework/TwitrerClone/TwitterClone.sln
+dotnet run --project TwitterClone.Api
+dotnet test "Twitter Clone.sln"
 ```
 
-For the frontend, change into `coursework/TwitrerClone/frontend` and run
-`npm ci` followed by `npm run dev`.
+- Existing `/api/users` and integer-ID `/api/tweets` routes remain available.
+- `/api/v2/users` and `/api/v2/tweets` expose the newer DTOs and GUID tweet
+  workflow. The two user routes share a user repository. The original
+  integer-ID tweet store remains separate for compatibility.
+- Bookmarks, follows, likes, retweets, messages, and notifications use the
+  same API host. Social actions on tweets use the GUID tweet API.
+- The React demo is in `frontend/` (`npm ci`, then `npm run dev`); it uses
+  local demo data. The earlier static pages are in `Class 8/`.
 
-Imported from [shovo896/TwitrerClone at `8f8fe12`](https://github.com/shovo896/TwitrerClone/tree/8f8fe12ace61693983898546536c76352dbd81b7).
+The coursework was imported from [TwitrerClone at `8f8fe12`](https://github.com/shovo896/TwitrerClone/tree/8f8fe12ace61693983898546536c76352dbd81b7).

@@ -54,6 +54,22 @@ public sealed class UserRepository : IUserRepository
         }
     }
 
+    public User? UpdateCourseworkProfile(Guid id, string username, string email)
+    {
+        lock (_gate)
+        {
+            if (!_users.TryGetValue(id, out var user) ||
+                _users.Values.Any(other => other.Id != id &&
+                    string.Equals(other.Email, email, StringComparison.OrdinalIgnoreCase)))
+                return null;
+
+            user.Username = username;
+            user.Email = email;
+            user.SetModified();
+            return user;
+        }
+    }
+
     public User? GetUserById(Guid id)
     {
         lock (_gate)

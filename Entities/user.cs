@@ -16,6 +16,10 @@ namespace TwitterClone.Domain.Entities
            
        }
 
+       public User(Guid id) : base(id) { }
+
+       public string? Username { get; set; }
+
      
 
        public string FirstName

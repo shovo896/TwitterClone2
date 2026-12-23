@@ -6,6 +6,7 @@ public interface IUserRepository
 {
     User? AddUser(User user);
     User? UpdateUser(User user);
+    User? UpdateCourseworkProfile(Guid id, string username, string email);
     bool DeleteUser(Guid id);
     User? GetUserById(Guid id);
     User? GetUserByEmail(string email);

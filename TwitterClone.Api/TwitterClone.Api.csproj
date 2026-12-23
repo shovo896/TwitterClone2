@@ -13,5 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Twitter Clone.csproj" />
     <ProjectReference Include="..\TwitterClone.Application\TwitterClone.Application.csproj" />
+    <ProjectReference Include="../TwitterClone.infrastructure/TwitterClone.infrastructure.csproj" />
+    <ProjectReference Include="../TwitterClone.Utilities/TwitterClone.Utilities.csproj" />
   </ItemGroup>
 </Project>
