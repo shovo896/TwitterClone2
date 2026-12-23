@@ -6,6 +6,7 @@
         <RootNamespace>Twitter_Clone</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <DefaultItemExcludes>$(DefaultItemExcludes);coursework/TwitrerClone/**</DefaultItemExcludes>
     </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Tests\**\*.cs" />
