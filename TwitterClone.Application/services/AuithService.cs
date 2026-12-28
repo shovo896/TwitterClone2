@@ -28,6 +28,7 @@ public class AuithService : IAuthService
                 UserDto = user.ToDto()
             }; 
         }
+        return null; 
     }
     
 }
