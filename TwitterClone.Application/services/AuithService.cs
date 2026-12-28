@@ -19,7 +19,14 @@ public class AuithService : IAuthService
         var userAuthorized = _passwordHasher.VerifyPassword(loginDto.Password, user.PasswordHash);
         if (userAuthorized)
         {
-            return _tokenService.GetService(User.Todto(user));
+            var(token,expiryTime) = _tokenService.GetService(User.Todto(user));
+
+            return new AuthResponseDto
+            {
+                AccessToken = token,
+                ExpiryAt = expiryTime,
+                UserDto = user.ToDto()
+            }; 
         }
     }
     
