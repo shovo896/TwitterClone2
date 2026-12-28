@@ -53,6 +53,15 @@ namespace TwitterClone.Domain.Entities
            
        }
 
+       public string PasswordHash
+       {
+           get { return _passwordHash; }
+           set { _passwordHash = value; }
+       }
+       
+       
+       
+
        public void Unfollow(Guid userId)
        {
            if (_followers.Contains(userId))
