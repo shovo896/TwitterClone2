@@ -7,7 +7,7 @@ public class AuthResponseDto
     public DateOnly? ExpiryAt { get; set; }
     
     
-    public UserDto UserDto { get; set; } 
+    public  required UserDto UserDto { get; set; } 
     
 
 }
