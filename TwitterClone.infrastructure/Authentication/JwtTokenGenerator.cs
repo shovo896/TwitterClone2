@@ -17,6 +17,8 @@ public sealed class JwtTokenGenerator(IOptions<JwtOptions> options) : IJwtTokenG
             throw new ArgumentException("User ID is required.", nameof(userId));
         if (string.IsNullOrWhiteSpace(email))
             throw new ArgumentException("Email is required.", nameof(email));
+        
+        
 
         var now = DateTime.UtcNow;
         var claims = new[]
