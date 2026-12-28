@@ -4,7 +4,7 @@ namespace TwitterClone.Application.services;
 
 public class AuithService : IAuthService
 {
-    public AuthResponse Login()
+    public AuthResponse Login(LoginDto loginDto)
     {
         
     }
