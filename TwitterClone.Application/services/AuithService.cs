@@ -5,7 +5,9 @@ namespace TwitterClone.Application.services;
 public class AuithService : IAuthService
 {
 
-    public AuthService(IUserRepository userRepository)
+    public AuthService(IUserRepository userRepository,
+        ITokenService tokenService, 
+        IPasswordHasher passwordHasher)
     {
         _userRepository =userRepository; 
         
@@ -14,6 +16,11 @@ public class AuithService : IAuthService
     public AuthResponse Login(LoginDto loginDto)
     {
         var user = _userRepository.GetUserEmail(logoinDto Email);
+        var userAuthorized = _passwordHasher.VerifyPassword(loginDto.Password, user.PasswordHash);
+        if (userAuthorized)
+        {
+            return _tokenService.GetService(User.Todto(user));
+        }
     }
     
 }
