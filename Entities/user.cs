@@ -7,6 +7,7 @@ namespace TwitterClone.Domain.Entities
        private string _firstName = string.Empty;
        private string _lastName = string.Empty;
        private string _email = string.Empty;
+       private string _passwordHash = string.Empty;
        
 
        public User() : base(Guid.NewGuid())

@@ -9,6 +9,12 @@ dotnet run --project TwitterClone.Api
 dotnet test "Twitter Clone.sln"
 ```
 
+The API requires a JWT signing key supplied outside source control. Set
+`Jwt__SigningKey` to a randomly generated value of at least 32 characters
+(for example, through .NET user-secrets or the deployment environment).
+`Jwt__Issuer`, `Jwt__Audience`, and `Jwt__ExpirationMinutes` can optionally
+override their defaults.
+
 - Existing `/api/users` and integer-ID `/api/tweets` routes remain available.
 - `/api/v2/users` and `/api/v2/tweets` expose the newer DTOs and GUID tweet
   workflow. The two user routes share a user repository. The original

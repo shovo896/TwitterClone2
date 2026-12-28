@@ -1,9 +1,15 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using TwitterClone.Api.Data;
 using TwitterClone.Api.Options;
 using TwitterClone.Api.Services;
 using TwitterClone.Application;
 using TwitterClone.Application.Repositories;
 using TwitterClone.Application.Services;
+using TwitterClone.Infrastructure;
+using TwitterClone.Infrastructure.Authentication;
 using CourseworkContracts = TwitterClone.Coursework.Application.Interfaces;
 using CourseworkServices = TwitterClone.Coursework.Application.Services;
 using CourseworkRepositories = TwitterClone.Infrastructure.Repositories;
@@ -22,6 +28,33 @@ builder.Services
     .Bind(builder.Configuration.GetSection(TwitterSettings.SectionName))
     .ValidateDataAnnotations()
     .ValidateOnStart();
+builder.Services
+    .AddOptions<JwtOptions>()
+    .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddInfrastructure();
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+builder.Services
+    .AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IOptions<JwtOptions>>((options, jwtOptions) =>
+    {
+        var settings = jwtOptions.Value;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = settings.Issuer,
+            ValidateAudience = true,
+            ValidAudience = settings.Audience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SigningKey)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromSeconds(30)
+        };
+    });
+builder.Services.AddAuthorization();
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<CourseworkContracts.IUserRepository, CourseworkUserRepository>();
 builder.Services.AddSingleton<CourseworkContracts.IUserService, CourseworkServices.UserService>();
@@ -48,6 +81,8 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy", utc = DateTime.UtcNow }))
     .WithName("HealthCheck");
