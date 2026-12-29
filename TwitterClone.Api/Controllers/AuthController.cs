@@ -21,6 +21,11 @@ public class AuthController
       public IActionResult Login([FromBody] LoginDto loginDto)
       {
          var authResponse = _authService.Login(loginDto);
+
+         if (authResponse is null)
+         {
+            return Unauthorized();
+         }
       }
    }
 }
