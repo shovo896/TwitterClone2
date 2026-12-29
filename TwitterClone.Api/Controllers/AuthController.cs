@@ -17,6 +17,9 @@ public class AuthController
          _authService  = authService; 
          
       }
+      
+      // payload recently get eu pathano jai ,,sob somoy past method lage na 
+      [HttpGet()]
 
       public IActionResult Login([FromBody] LoginDto loginDto)
       {
