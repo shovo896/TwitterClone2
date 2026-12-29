@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using TwitterClone.Application.Dtos;
 
 namespace TwitterClone.Api.Controllers;
 
@@ -15,6 +16,11 @@ public class AuthController
          //_userService = userService;
          _authService  = authService; 
          
+      }
+
+      public IActionResult Login([FromBody] LoginDto loginDto)
+      {
+         var authResponse = _authService.Login(loginDto);
       }
    }
 }
