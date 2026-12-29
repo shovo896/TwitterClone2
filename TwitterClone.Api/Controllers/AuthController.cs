@@ -26,6 +26,7 @@ public class AuthController
          {
             return Unauthorized();
          }
+         return Ok(authResponse);
       }
    }
 }
