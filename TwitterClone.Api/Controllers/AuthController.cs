@@ -12,7 +12,9 @@ public class AuthController
       //private readonly IUserService _userService; 
       public AuthController(IUserService authService)
       {
-         _userService = userService;
+         //_userService = userService;
+         _authService  = authService; 
+         
       }
    }
 }
