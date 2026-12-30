@@ -13,6 +13,4 @@ public sealed class UserDto
     [Required]
     [StringLength(50)]
     public required string Email { get; set; }
-    
-    public required string Password { get; set; } 
 }

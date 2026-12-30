@@ -23,6 +23,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton<TweetStore>();
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<TwitterClone.Application.Interfaces.IAuthService, AuthService>();
 builder.Services
     .AddOptions<TwitterSettings>()
     .Bind(builder.Configuration.GetSection(TwitterSettings.SectionName))
@@ -42,6 +43,7 @@ builder.Services
     .Configure<IOptions<JwtOptions>>((options, jwtOptions) =>
     {
         var settings = jwtOptions.Value;
+        options.MapInboundClaims = false;
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -49,6 +51,7 @@ builder.Services
             ValidateAudience = true,
             ValidAudience = settings.Audience,
             ValidateIssuerSigningKey = true,
+            ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SigningKey)),
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(30)

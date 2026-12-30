@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Twitter Clone.csproj" />
+    <ProjectReference Include="../TwitterClone.infrastructure/TwitterClone.infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

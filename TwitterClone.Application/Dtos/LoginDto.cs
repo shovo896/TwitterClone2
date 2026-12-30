@@ -1,6 +1,7 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace TwitterClone.Application.Dtos;
 
-public class LoginDto
-{
-    public string Email { get; set; } 
-}
+public sealed record LoginDto(
+    [Required, EmailAddress, StringLength(254)] string Email,
+    [Required, StringLength(128)] string Password);
