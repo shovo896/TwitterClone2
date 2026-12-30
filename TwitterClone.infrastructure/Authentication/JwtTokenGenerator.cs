@@ -11,7 +11,7 @@ public sealed class JwtTokenGenerator(IOptions<JwtOptions> options) : IJwtTokenG
 {
     private readonly JwtOptions _options = options.Value;
 
-    public string CreateToken(Guid userId, string email)
+    public (string Value, DateTime ExpiresAt) CreateToken(Guid userId, string email)
     {
         if (userId == Guid.Empty)
             throw new ArgumentException("User ID is required.", nameof(userId));
@@ -21,6 +21,7 @@ public sealed class JwtTokenGenerator(IOptions<JwtOptions> options) : IJwtTokenG
         
 
         var now = DateTime.UtcNow;
+        var expiresAt = now.AddMinutes(_options.ExpirationMinutes);
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
@@ -34,9 +35,9 @@ public sealed class JwtTokenGenerator(IOptions<JwtOptions> options) : IJwtTokenG
             _options.Audience,
             claims,
             now,
-            now.AddMinutes(_options.ExpirationMinutes),
+            expiresAt,
             credentials);
 
-        return new JwtSecurityTokenHandler().WriteToken(token);
+        return (new JwtSecurityTokenHandler().WriteToken(token), expiresAt);
     }
 }

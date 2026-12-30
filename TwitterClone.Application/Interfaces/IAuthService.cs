@@ -4,6 +4,7 @@ namespace TwitterClone.Application.Interfaces;
 
 public interface IAuthService
 {
-   AuthResponseDto? Login(LoginDto loginDto); 
-   AuthResponseDto? Logout();
+    AuthResponseDto? Register(RegisterDto request);
+    AuthResponseDto? Login(LoginDto request);
+    UserDto? GetUser(Guid id);
 }

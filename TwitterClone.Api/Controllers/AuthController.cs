@@ -1,35 +1,29 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TwitterClone.Application.Dtos;
+using TwitterClone.Application.Interfaces;
 
 namespace TwitterClone.Api.Controllers;
 
-public class AuthController
+[ApiController]
+[Route("api/auth")]
+public sealed class AuthController(IAuthService auth) : ControllerBase
 {
-   [Route("api/[controller]")]
-   [ApiController]
+    [AllowAnonymous]
+    [HttpPost("register")]
+    public ActionResult<AuthResponseDto> Register(RegisterDto request) =>
+        auth.Register(request) is { } result
+            ? CreatedAtAction(nameof(Me), result)
+            : Conflict("An account with that email already exists.");
 
-   public class AuthController : ControllerBase
-   {
-      //private readonly IUserService _userService; 
-      public AuthController(IUserService authService)
-      {
-         //_userService = userService;
-         _authService  = authService; 
-         
-      }
-      
-      // payload recently get eu pathano jai ,,sob somoy past method lage na 
-      [HttpGet()]
+    [AllowAnonymous]
+    [HttpPost("login")]
+    public ActionResult<AuthResponseDto> Login(LoginDto request) =>
+        auth.Login(request) is { } result ? Ok(result) : Unauthorized();
 
-      public IActionResult Login([FromBody] LoginDto loginDto)
-      {
-         var authResponse = _authService.Login(loginDto);
-
-         if (authResponse is null)
-         {
-            return Unauthorized();
-         }
-         return Ok(authResponse);
-      }
-   }
+    [Authorize]
+    [HttpGet("me")]
+    public ActionResult<UserDto> Me() =>
+        Guid.TryParse(User.FindFirst("sub")?.Value, out var id) &&
+        auth.GetUser(id) is { } user ? Ok(user) : Unauthorized();
 }
