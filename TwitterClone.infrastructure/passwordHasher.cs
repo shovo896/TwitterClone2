@@ -1,24 +1,18 @@
-namespace DefaultNamespace;
+using Microsoft.AspNetCore.Identity;
+using TwitterClone.Application.Interfaces;
+using TwitterClone.Domain.Entities;
 
-public class passwordHasher:IPasswordHasher
+namespace TwitterClone.Infrastructure.Authentication;
+
+public sealed class PasswordHasher : IPasswordHasher
 {
+    private readonly IPasswordHasher<User> _passwordHasher;
 
-    public bool VerifyHashedPassword(string hashedPassword, string providedPassword)
+    public PasswordHasher(IPasswordHasher<User> passwordHasher)
     {
-        
-        
-
-
-
-
-
-
-        return true; 
-        
-
-
-
-
+        _passwordHasher = passwordHasher;
     }
-    
+
+    public bool VerifyPassword(User user, string providedPassword, string passwordHash) =>
+        _passwordHasher.VerifyHashedPassword(user, passwordHash, providedPassword) != PasswordVerificationResult.Failed;
 }

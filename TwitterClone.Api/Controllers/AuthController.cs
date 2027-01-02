@@ -1,35 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using TwitterClone.Application.Dtos;
+using TwitterClone.Application.Interfaces;
 
 namespace TwitterClone.Api.Controllers;
 
-public class AuthController
+[ApiController]
+[Route("api/[controller]")]
+public sealed class AuthController : ControllerBase
 {
-   [Route("api/[controller]")]
-   [ApiController]
+    private readonly IAuthService _authService;
 
-   public class AuthController : ControllerBase
-   {
-      //private readonly IUserService _userService; 
-      public AuthController(IUserService authService)
-      {
-         //_userService = userService;
-         _authService  = authService; 
-         
-      }
-      
-      // payload recently get eu pathano jai ,,sob somoy past method lage na 
-      [HttpGet()]
+    public AuthController(IAuthService authService)
+    {
+        _authService = authService;
+    }
 
-      public IActionResult Login([FromBody] LoginDto loginDto)
-      {
-         var authResponse = _authService.Login(loginDto);
+    [HttpPost("login")]
+    public IActionResult Login([FromBody] LoginDto loginDto)
+    {
+        var authResponse = _authService.Login(loginDto);
 
-         if (authResponse is null)
-         {
-            return Unauthorized();
-         }
-         return Ok(authResponse);
-      }
-   }
+        return authResponse is null ? Unauthorized() : Ok(authResponse);
+    }
 }

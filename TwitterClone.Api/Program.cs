@@ -6,6 +6,7 @@ using TwitterClone.Api.Data;
 using TwitterClone.Api.Options;
 using TwitterClone.Api.Services;
 using TwitterClone.Application;
+using TwitterClone.Application.Interfaces;
 using TwitterClone.Application.Repositories;
 using TwitterClone.Application.Services;
 using TwitterClone.Infrastructure;
@@ -23,6 +24,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton<TweetStore>();
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services
     .AddOptions<TwitterSettings>()
     .Bind(builder.Configuration.GetSection(TwitterSettings.SectionName))
