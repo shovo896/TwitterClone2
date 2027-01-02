@@ -1,12 +1,12 @@
-@host = http://localhost:5000
+@host = http://localhost:5057
 
 GET {{host}}/health
 
 ###
-GET {{host}}/api/tweets
+GET {{host}}/api/v2/tweets
 
 ###
-GET {{host}}/api/v2/tweets
+GET {{host}}/api/v2/users
 
 ###
 GET {{host}}/api/v2/tweets/extension-test

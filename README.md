@@ -1,27 +1,15 @@
 # TwitterClone2
 
-Open `Twitter Clone.sln` with the .NET 10 SDK. It builds the original
-projects alongside the imported domain, utilities, demos, and tests.
-There is one API host:
+Open `Twitter Clone.sln` with the .NET 10 SDK. The solution contains the API,
+application, domain, infrastructure, utilities, demo, and domain tests.
 
 ```sh
 dotnet run --project TwitterClone.Api
 dotnet test "Twitter Clone.sln"
 ```
 
-The API requires a JWT signing key supplied outside source control. Set
-`Jwt__SigningKey` to a randomly generated value of at least 32 characters
-(for example, through .NET user-secrets or the deployment environment).
-`Jwt__Issuer`, `Jwt__Audience`, and `Jwt__ExpirationMinutes` can optionally
-override their defaults.
-
-- Existing `/api/users` and integer-ID `/api/tweets` routes remain available.
-- `/api/v2/users` and `/api/v2/tweets` expose the newer DTOs and GUID tweet
-  workflow. The two user routes share a user repository. The original
-  integer-ID tweet store remains separate for compatibility.
-- Bookmarks, follows, likes, retweets, messages, and notifications use the
-  same API host. Social actions on tweets use the GUID tweet API.
-- The React demo is in `frontend/` (`npm ci`, then `npm run dev`); it uses
-  local demo data. The earlier static pages are in `Class 8/`.
-
-The coursework was imported from [TwitrerClone at `8f8fe12`](https://github.com/shovo896/TwitrerClone/tree/8f8fe12ace61693983898546536c76352dbd81b7).
+- User and tweet endpoints are under `/api/v2`; tweet IDs are GUIDs.
+- Bookmarks, follows, likes, retweets, messages, and notifications are also
+  available from the API host.
+- The React demo is in `frontend/` (`npm ci`, then `npm run dev`) and uses
+  local demo data.
